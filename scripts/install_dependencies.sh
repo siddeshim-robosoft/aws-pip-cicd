@@ -7,8 +7,8 @@ if ! command -v dnf >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "Installing nginx, curl, and python3 if they are not already present."
-dnf install -y nginx curl python3
+echo "Installing nginx and python3 if they are not already present."
+dnf install -y nginx python3
 
 if ! id nginx >/dev/null 2>&1; then
   echo "ERROR: the nginx package did not create the nginx user." >&2
