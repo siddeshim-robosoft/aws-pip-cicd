@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AWS CI/CD PIP Demonstration
 
 End-to-end delivery of a static web application from GitHub to one Amazon EC2 instance in **ap-south-2 (Hyderabad)**.
@@ -203,3 +204,6 @@ CONFIRM_DESTROY=delete-siddesha-pip-cicd bash infrastructure/cleanup.sh --apply
 To also delete the bucket, first download any evidence you need, then add `DELETE_ARTIFACTS=yes`. The account-wide GitHub OIDC provider is not deleted, because other projects may use it. The project-specific GitHub role is deleted.
 
 The cleanup script refuses a bucket name that does not start with the project prefix, refuses more than one matching instance, and refuses a role that still has an unexpected managed policy.
+=======
+# aws-pip-cicd
+>>>>>>> origin/main
