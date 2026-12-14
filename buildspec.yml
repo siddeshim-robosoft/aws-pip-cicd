@@ -28,7 +28,8 @@ phases:
       - python3 tests/stamp_version.py .
   post_build:
     commands:
-      - python3 -c "import json,sys; data=json.load(open('app/version.json')); sys.exit('ERROR: deployedAt was not stamped') if data.get('deployedAt') in ('', 'pending-build') else print('Stamped', data['version'], data['deployedAt'])"
+      - |
+        python3 -c 'import json,sys; data=json.load(open("app/version.json")); sys.exit("ERROR: deployedAt was not stamped") if data.get("deployedAt") in ("", "pending-build") else print("Stamped", data["version"], data["deployedAt"])'
       - echo "Artifact root contains appspec.yml, scripts/, and app/"
 
 artifacts:
