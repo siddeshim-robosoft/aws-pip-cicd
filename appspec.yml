@@ -1,0 +1,44 @@
+version: 0.0
+os: linux
+file_exists_behavior: OVERWRITE
+
+files:
+  - source: app/index.html
+    destination: /opt/siddesha-pip/incoming
+  - source: app/style.css
+    destination: /opt/siddesha-pip/incoming
+  - source: app/app.js
+    destination: /opt/siddesha-pip/incoming
+  - source: app/version.json
+    destination: /opt/siddesha-pip/incoming
+
+permissions:
+  - object: /opt/siddesha-pip/incoming
+    pattern: "**"
+    owner: nginx
+    group: nginx
+    mode: 644
+    type:
+      - file
+
+hooks:
+  ApplicationStop:
+    - location: scripts/stop_server.sh
+      timeout: 60
+      runas: root
+  BeforeInstall:
+    - location: scripts/install_dependencies.sh
+      timeout: 300
+      runas: root
+  AfterInstall:
+    - location: scripts/set_permissions.sh
+      timeout: 120
+      runas: root
+  ApplicationStart:
+    - location: scripts/start_server.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: scripts/validate_service.sh
+      timeout: 180
+      runas: root

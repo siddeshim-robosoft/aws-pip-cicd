@@ -1,0 +1,88 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ArtifactBucketMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketVersioning",
+        "s3:GetBucketAcl",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::__ARTIFACT_BUCKET__",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "__AWS_ACCOUNT_ID__"
+        }
+      }
+    },
+    {
+      "Sid": "ReadGitHubSourceZip",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::__ARTIFACT_BUCKET__/source/github-source.zip",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "__AWS_ACCOUNT_ID__"
+        }
+      }
+    },
+    {
+      "Sid": "PipelineArtifactObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::__ARTIFACT_BUCKET__/__PROJECT_PREFIX__-pipeline/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "__AWS_ACCOUNT_ID__"
+        }
+      }
+    },
+    {
+      "Sid": "StartAndReadBuilds",
+      "Effect": "Allow",
+      "Action": [
+        "codebuild:BatchGetBuilds",
+        "codebuild:StartBuild"
+      ],
+      "Resource": "arn:aws:codebuild:__AWS_REGION__:__AWS_ACCOUNT_ID__:project/__PROJECT_PREFIX__-build"
+    },
+    {
+      "Sid": "DeployWithCodeDeploy",
+      "Effect": "Allow",
+      "Action": [
+        "codedeploy:CreateDeployment",
+        "codedeploy:GetApplication",
+        "codedeploy:GetApplicationRevision",
+        "codedeploy:GetDeployment",
+        "codedeploy:RegisterApplicationRevision",
+        "codedeploy:ListDeployments",
+        "codedeploy:ListDeploymentGroups",
+        "codedeploy:GetDeploymentGroup"
+      ],
+      "Resource": [
+        "arn:aws:codedeploy:__AWS_REGION__:__AWS_ACCOUNT_ID__:application:__PROJECT_PREFIX__",
+        "arn:aws:codedeploy:__AWS_REGION__:__AWS_ACCOUNT_ID__:deploymentgroup:__PROJECT_PREFIX__/__PROJECT_PREFIX__-ec2"
+      ]
+    },
+    {
+      "Sid": "ReadDeploymentConfig",
+      "Effect": "Allow",
+      "Action": "codedeploy:GetDeploymentConfig",
+      "Resource": "arn:aws:codedeploy:__AWS_REGION__:__AWS_ACCOUNT_ID__:deploymentconfig:CodeDeployDefault.OneAtATime"
+    },
+    {
+      "Sid": "ListDeploymentConfigs",
+      "Effect": "Allow",
+      "Action": "codedeploy:ListDeploymentConfigs",
+      "Resource": "*"
+    }
+  ]
+}

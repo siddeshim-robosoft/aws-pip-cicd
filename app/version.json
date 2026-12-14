@@ -1,0 +1,7 @@
+{
+  "application": "AWS CI/CD PIP Demonstration",
+  "version": "1.0.0",
+  "environment": "AWS EC2",
+  "deployedAt": "pending-build",
+  "sourceRevision": "local"
+}

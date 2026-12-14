@@ -1,0 +1,28 @@
+name: Publish source
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-2
+
+      - name: Package the repository
+        run: git archive --format=zip --output source.zip HEAD
+
+      - name: Publish the CodePipeline source object
+        run: aws s3 cp source.zip "s3://${{ vars.AWS_ARTIFACT_BUCKET }}/source/github-source.zip" --region ap-south-2 --sse AES256

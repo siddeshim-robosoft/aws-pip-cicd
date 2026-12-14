@@ -1,0 +1,10 @@
+.DS_Store
+.env
+*.pem
+*.key
+*.zip
+.aws/
+__pycache__/
+*.pyc
+infrastructure/config.env
+infrastructure/.state/

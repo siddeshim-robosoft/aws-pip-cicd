@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS CI/CD PIP Demonstration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Robosoft Technologies · Performance Improvement Plan</p>
+    <h1>AWS CI/CD PIP Demonstration</h1>
+    <p class="lede">A static web application built with AWS CodeBuild and deployed to Amazon EC2 by AWS CodeDeploy.</p>
+
+    <section class="status-grid" aria-label="Deployment details">
+      <article>
+        <h2>Deployment status</h2>
+        <p id="deploy-status" data-state="pending">Loading</p>
+      </article>
+      <article>
+        <h2>Application version</h2>
+        <p id="app-version">1.0.0</p>
+      </article>
+      <article>
+        <h2>Deployment timestamp</h2>
+        <p id="deploy-time">pending-build</p>
+      </article>
+      <article>
+        <h2>Environment</h2>
+        <p id="environment">AWS EC2</p>
+      </article>
+      <article>
+        <h2>Source revision</h2>
+        <p id="source-revision">local</p>
+      </article>
+      <article>
+        <h2>Web server</h2>
+        <p id="web-server">Nginx</p>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

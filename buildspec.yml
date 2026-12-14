@@ -1,0 +1,39 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Build host $(uname -srm)"
+      - python3 --version
+  pre_build:
+    commands:
+      - echo "Checking the files required by the CodeDeploy revision"
+      - test -f appspec.yml
+      - test -f app/index.html
+      - test -f app/style.css
+      - test -f app/app.js
+      - test -f app/version.json
+      - test -f scripts/install_dependencies.sh
+      - test -f scripts/stop_server.sh
+      - test -f scripts/set_permissions.sh
+      - test -f scripts/start_server.sh
+      - test -f scripts/validate_service.sh
+      - test -f tests/test_app.sh
+      - chmod +x scripts/*.sh tests/test_app.sh
+  build:
+    commands:
+      - echo "Running application checks"
+      - ./tests/test_app.sh
+      - echo "Stamping the deployment timestamp into the revision"
+      - python3 tests/stamp_version.py .
+  post_build:
+    commands:
+      - python3 -c "import json,sys; data=json.load(open('app/version.json')); sys.exit('ERROR: deployedAt was not stamped') if data.get('deployedAt') in ('', 'pending-build') else print('Stamped', data['version'], data['deployedAt'])"
+      - echo "Artifact root contains appspec.yml, scripts/, and app/"
+
+artifacts:
+  files:
+    - appspec.yml
+    - scripts/**/*
+    - app/**/*
+  discard-paths: no
